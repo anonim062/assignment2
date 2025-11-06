@@ -1,0 +1,30 @@
+<!-- books/templates/books/author_list.html -->
+{% extends 'base.html' %}
+
+{% block title %}All Authors{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Author List</h1>
+    <a href="{% url 'author_create' %}" class="btn btn-success">Add New Author</a>
+</div>
+
+<div class="list-group">
+    {% for author in authors %}
+    <div class="list-group-item">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ author.name }}</h5>
+            <small>{{ author.books.count }} book(s)</small>
+        </div>
+        <p class="mb-1">Birth Date: {{ author.birth_date|default:"Not specified" }}</p>
+        <p class="mb-1">Nationality: {{ author.nationality|default:"Not specified" }}</p>
+        <div class="mt-2">
+            <a href="{% url 'author_detail' author.pk %}" class="btn btn-primary btn-sm">View Details</a>
+            <a href="{% url 'author_update' author.pk %}" class="btn btn-warning btn-sm">Edit</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No authors available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

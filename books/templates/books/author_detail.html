@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ author.name }} - BookHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h2>{{ author.name }}</h2>
+                    <p class="text-muted">{{ author.country }}</p>
+                    {% if author.birth_date %}
+                    <p><strong>Birth Date:</strong> {{ author.birth_date|date:"F j, Y" }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h3>Biography</h3>
+            <p>{{ author.biography|default:"No biography available." }}</p>
+            
+            <hr>
+            <h3>Books by {{ author.name }} ({{ books.count }})</h3>
+            <div class="row">
+                {% for book in books %}
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>{{ book.title }}</h5>
+                            <p class="text-muted">{{ book.publication_date|date:"Y" }}</p>
+                            <a href="{% url 'book_detail' book.pk %}" class="btn btn-sm btn-primary">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

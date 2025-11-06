@@ -1,0 +1,23 @@
+<!-- books/templates/books/author_form.html -->
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}Edit Author{% else %}Add New Author{% endif %}
+{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit Author{% else %}Add New Author{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        {{ form.as_p }}
+    </div>
+    
+    <button type="submit" class="btn btn-primary">
+        {% if form.instance.pk %}Update{% else %}Create{% endif %} Author
+    </button>
+    <a href="{% url 'author_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

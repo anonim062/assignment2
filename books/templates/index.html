@@ -1,0 +1,15 @@
+<!-- books/templates/index.html -->
+{% extends 'base.html' %}
+
+{% block title %}Home - Book Management{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to BookStore</h1>
+    <p class="lead">Manage your book collection and authors efficiently.</p>
+    <hr class="my-4">
+    <p>Get started by browsing books or authors.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'book_list' %}" role="button">View Books</a>
+    <a class="btn btn-secondary btn-lg" href="{% url 'author_list' %}" role="button">View Authors</a>
+</div>
+{% endblock %}

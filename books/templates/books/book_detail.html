@@ -1,0 +1,30 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        {% if book.cover_image %}
+        <img src="{{ book.cover_image.url }}" class="img-fluid rounded" alt="{{ book.title }}">
+        {% endif %}
+    </div>
+    <div class="col-md-8">
+        <h1>{{ book.title }}</h1>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Price:</strong> ${{ book.price }}</p>
+        <p><strong>Published:</strong> {{ book.published_date|default:"Not specified" }}</p>
+        <p><strong>Status:</strong> 
+            <span class="badge {% if book.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                {{ book.is_available|yesno:"Available,Not Available" }}
+            </span>
+        </p>
+        <p><strong>Description:</strong></p>
+        <p>{{ book.description|linebreaks }}</p>
+        
+        <div class="mt-4">
+            <a href="{% url 'book_update' book.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'book_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
